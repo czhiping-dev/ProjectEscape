@@ -3,8 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/Character.h"
-#include "AbilitySystemInterface.h"
+#include "FoundationCharacter.h"
 #include "Interfaces/PawnCombatInterface.h"
 #include "Interfaces/PawnUIInterface.h"
 
@@ -16,13 +15,13 @@ class UDataAsset_StartUpDataBase;
 class UMotionWarpingComponent;
 
 UCLASS()
-class PROJECTESCAPE_API AEscapeBaseCharacter : public ACharacter, public IAbilitySystemInterface, public IPawnCombatInterface, public IPawnUIInterface
+class PROJECTESCAPE_API AEscapeBaseCharacter : public AFoundationCharacter, public IPawnCombatInterface, public IPawnUIInterface
 {
 	GENERATED_BODY()
 
 public:
 	// Sets default values for this character's properties
-	AEscapeBaseCharacter();
+	explicit AEscapeBaseCharacter(const FObjectInitializer& ObjectInitializer);
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	virtual UPawnCombatComponent* GetPawnCombatComponent() const override;

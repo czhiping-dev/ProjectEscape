@@ -8,33 +8,9 @@
 #include "EscapeDebugHelper.h"
 
 
-void UEscapeGameplayAbility::OnGiveAbility(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec)
+bool UEscapeGameplayAbility::ShouldActivateOnceOnGranted() const
 {
-	Super::OnGiveAbility(ActorInfo, Spec);
-	if (AbilityActivationPolicy == EEscapeAbilityActivationPolicy::OnGiven)
-	{
-		if (ActorInfo && !Spec.IsActive())
-		{
-			ActorInfo->AbilitySystemComponent->TryActivateAbility(Spec.Handle);
-		}
-	}
-}
-
-void UEscapeGameplayAbility::EndAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, bool bReplicateEndAbility, bool bWasCancelled)
-{
-	Super::EndAbility(Handle, ActorInfo, ActivationInfo, bReplicateEndAbility, bWasCancelled);
-
-	if (AbilityActivationPolicy == EEscapeAbilityActivationPolicy::OnGiven)
-	{
-		if (ActorInfo)
-		{
-			if (GetAvatarActorFromActorInfo()->HasAuthority())
-			{
-				ActorInfo->AbilitySystemComponent->ClearAbility(Handle);
-				//Debug::Print(FString::Printf(TEXT("Network role: %s is calling EndAbility"), ActorInfo->AvatarActor.Get()->HasAuthority() ? TEXT("Server") : TEXT("Client")));
-			}
-		}
-	}
+	return AbilityActivationPolicy == EEscapeAbilityActivationPolicy::OnGiven || Super::ShouldActivateOnceOnGranted();
 }
 
 UPawnCombatComponent* UEscapeGameplayAbility::GetPawnCombatComponentFromActorInfo() const

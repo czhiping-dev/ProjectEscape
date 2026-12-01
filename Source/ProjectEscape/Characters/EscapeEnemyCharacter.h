@@ -19,7 +19,7 @@ class PROJECTESCAPE_API AEscapeEnemyCharacter : public AEscapeBaseCharacter
 	
 public:
 
-	AEscapeEnemyCharacter();
+	explicit AEscapeEnemyCharacter(const FObjectInitializer& ObjectInitializer);
 
 	virtual UPawnCombatComponent* GetPawnCombatComponent() const override;
 

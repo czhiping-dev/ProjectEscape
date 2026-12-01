@@ -13,7 +13,8 @@
 
 #include "EscapeDebugHelper.h"
 
-AEscapeEnemyCharacter::AEscapeEnemyCharacter()
+AEscapeEnemyCharacter::AEscapeEnemyCharacter(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer)
 {
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 
@@ -82,14 +83,10 @@ void AEscapeEnemyCharacter::InitEnemyStartUpData()
 	}
 
 	UAssetManager::GetStreamableManager().RequestAsyncLoad(
-		CharacterStartUpData.ToSoftObjectPath(), FStreamableDelegate::CreateLambda(
+		CharacterStartUpData.ToSoftObjectPath(), FStreamableDelegate::CreateWeakLambda(this,
 			[this]()
 			{
-				UDataAsset_StartUpDataBase* LoadedData = CharacterStartUpData.Get();
-				if (LoadedData)
-				{
-					LoadedData->GiveToAbilitySystemComponent(EscapeAbilitySystemComponent);
-				}
+				GrantStartupAbilitySet(CharacterStartUpData.Get());
 			}
 		)
 	);

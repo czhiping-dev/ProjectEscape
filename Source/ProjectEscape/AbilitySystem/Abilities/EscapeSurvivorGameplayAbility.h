@@ -19,6 +19,8 @@ class PROJECTESCAPE_API UEscapeSurvivorGameplayAbility : public UEscapeGameplayA
 
 public:
 
+	virtual bool ShouldCancelOnInputRelease() const override;
+
 	UFUNCTION(BlueprintPure, Category = "Ability")
 	AEscapeSurvivorCharacter* GetSurvivorCharacterFromActorInfo();
 

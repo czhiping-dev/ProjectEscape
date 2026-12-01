@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Abilities/GameplayAbility.h"
+#include "FoundationGameplayAbility.h"
 #include "EscapeTypes/EscapeEnumTypes.h"
 #include "EscapeGameplayAbility.generated.h"
 
@@ -22,14 +22,13 @@ enum class EEscapeAbilityActivationPolicy : uint8
  * 
  */
 UCLASS()
-class PROJECTESCAPE_API UEscapeGameplayAbility : public UGameplayAbility
+class PROJECTESCAPE_API UEscapeGameplayAbility : public UFoundationGameplayAbility
 {
 	GENERATED_BODY()
 
 protected:
 
-	virtual void OnGiveAbility(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec) override;
-	virtual void EndAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, bool bReplicateEndAbility, bool bWasCancelled) override;
+	virtual bool ShouldActivateOnceOnGranted() const override;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Ability")
 	EEscapeAbilityActivationPolicy AbilityActivationPolicy = EEscapeAbilityActivationPolicy::OnTriggerd;

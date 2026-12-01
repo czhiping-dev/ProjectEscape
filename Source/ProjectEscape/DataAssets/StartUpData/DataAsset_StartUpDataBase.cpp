@@ -5,43 +5,24 @@
 #include "AbilitySystem/EscapeAbilitySystemComponent.h"
 #include "AbilitySystem/Abilities/EscapeGameplayAbility.h"
 
-#include "EscapeDebugHelper.h"
-
-void UDataAsset_StartUpDataBase::GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel)
+void UDataAsset_StartUpDataBase::GrantTo(UAbilitySystemComponent& AbilitySystem, int32 Level) const
 {
-	check(InASCToGive);
-
-	GrantAbilities(ActivateOnGivenAbilities, InASCToGive, ApplyLevel);
-	GrantAbilities(ReactiveAbilities, InASCToGive, ApplyLevel);
-
-	if (!StartUpGameplayEffects.IsEmpty())
-	{
-		for (const TSubclassOf<UGameplayEffect>& EffectClass : StartUpGameplayEffects)
-		{
-			if (!EffectClass) continue;
-
-			//CDO = class default object
-			UGameplayEffect* EffectCDO = EffectClass->GetDefaultObject<UGameplayEffect>();
-			InASCToGive->ApplyGameplayEffectToSelf(EffectCDO, ApplyLevel, InASCToGive->MakeEffectContext());
-		}
-	}
+	Super::GrantTo(AbilitySystem, Level);
+	GiveToAbilitySystemComponent(CastChecked<UEscapeAbilitySystemComponent>(&AbilitySystem), Level);
 }
 
-void UDataAsset_StartUpDataBase::GrantAbilities(const TArray<TSubclassOf<UEscapeGameplayAbility>>& InAbilitiesToGive, UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel)
+void UDataAsset_StartUpDataBase::GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel) const
 {
-	if (InAbilitiesToGive.IsEmpty())
+	GrantAbilities(ActivateOnGivenAbilities, *InASCToGive, ApplyLevel);
+	GrantAbilities(ReactiveAbilities, *InASCToGive, ApplyLevel);
+	ApplyEffects(*InASCToGive, StartUpGameplayEffects, ApplyLevel);
+}
+
+void UDataAsset_StartUpDataBase::GrantAbilities(const TArray<TSubclassOf<UEscapeGameplayAbility>>& Abilities,
+	UEscapeAbilitySystemComponent& AbilitySystem, int32 Level)
+{
+	for (const TSubclassOf<UEscapeGameplayAbility>& Ability : Abilities)
 	{
-		return;
-	}
-
-	for (const TSubclassOf<UEscapeGameplayAbility>& Ability : InAbilitiesToGive)
-	{
-		if (!Ability) continue;
-
-		FGameplayAbilitySpec AbilitySpec(Ability);
-		AbilitySpec.SourceObject = InASCToGive->GetAvatarActor();
-		AbilitySpec.Level = ApplyLevel;
-
-		InASCToGive->GiveAbility(AbilitySpec);
+		GrantAbility(AbilitySystem, Ability, Level);
 	}
 }

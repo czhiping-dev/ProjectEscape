@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Pet Locomotion",
+	"Description": "Acceleration-driven AI walking for Unreal Characters.",
+	"Category": "Gameplay",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Modules": [
+		{
+			"Name": "PetLocomotion",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

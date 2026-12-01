@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "EnhancedInputComponent.h"
+#include "FoundationInputComponent.h"
 #include "DataAssets/Input/DataAsset_InputConfig.h"
 
 #include "EscapeInputComponent.generated.h"
@@ -12,7 +12,7 @@
  * 
  */
 UCLASS()
-class PROJECTESCAPE_API UEscapeInputComponent : public UEnhancedInputComponent
+class PROJECTESCAPE_API UEscapeInputComponent : public UFoundationInputComponent
 {
 	GENERATED_BODY()
 	
@@ -43,9 +43,7 @@ inline void UEscapeInputComponent::BindAbilityInputAction(const UDataAsset_Input
 
 	for (const FEscapeInputActionConfig& AbilityInputActionConfig : InInputConfig->AbilityInputActions)
 	{
-		if (!AbilityInputActionConfig.IsValid()) continue;
-
-		BindAction(AbilityInputActionConfig.InputAction, ETriggerEvent::Started, ContextObject, InputPressedFunc, AbilityInputActionConfig.InputTag);
-		BindAction(AbilityInputActionConfig.InputAction, ETriggerEvent::Completed, ContextObject, InputReleaseFunc, AbilityInputActionConfig.InputTag);
+		BindTaggedAbilityInput(AbilityInputActionConfig.InputAction, AbilityInputActionConfig.InputTag,
+			ContextObject, InputPressedFunc, InputReleaseFunc);
 	}
 }

@@ -24,24 +24,14 @@ void UEscapeFunctionLibrary::AddGameplayTagToActorIfNone(AActor* InActor, FGamep
 {
 	checkf(InActor, TEXT("Invalid actor reference in EFL_AddGameplayTagToActorIfNone"));
 
-	UEscapeAbilitySystemComponent*ASC = NativeGetEscapeASCFromActor(InActor);
-
-	if (!ASC->HasMatchingGameplayTag(TagToAdd))
-	{
-		ASC->Server_AddGameplayTagIfNone(TagToAdd);
-	}
+	NativeGetEscapeASCFromActor(InActor)->AddReplicatedLooseTagIfAbsent(TagToAdd);
 }
 
 void UEscapeFunctionLibrary::RemoveGameplayTagToActorIfFound(AActor* InActor, FGameplayTag TagToRemove)
 {
 	checkf(InActor, TEXT("Invalid actor reference in EFL_RemoveGameplayTagToActorIfFound"));
 
-	UEscapeAbilitySystemComponent* ASC = NativeGetEscapeASCFromActor(InActor);
-
-	if (ASC->HasMatchingGameplayTag(TagToRemove))
-	{
-		ASC->Server_RemoveGameplayTagIfFound(TagToRemove);
-	}
+	NativeGetEscapeASCFromActor(InActor)->RemoveReplicatedLooseTagIfPresent(TagToRemove);
 }
 
 void UEscapeFunctionLibrary::BP_DoesActorHaveTag(AActor* InActor, FGameplayTag TagToCheck, EEscapeConfirmType& OutConfirmType)

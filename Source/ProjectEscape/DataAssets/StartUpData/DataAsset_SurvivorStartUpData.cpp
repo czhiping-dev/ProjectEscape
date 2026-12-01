@@ -7,19 +7,15 @@
 
 
 
-void UDataAsset_SurvivorStartUpData::GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel)
+void UDataAsset_SurvivorStartUpData::GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel) const
 {
     Super::GiveToAbilitySystemComponent(InASCToGive, ApplyLevel);
-    
+
     for (const FEscapeSurvivorAbilitySet& AbilitySet : SurvivorStartUpAbilitySets)
     {
-        if (!AbilitySet.IsValid()) continue;
-
-        FGameplayAbilitySpec AbilitySpec(AbilitySet.AbilityToGrant);
-        AbilitySpec.SourceObject = InASCToGive->GetAvatarActor();
-        AbilitySpec.Level = ApplyLevel;
-        AbilitySpec.DynamicAbilityTags.AddTag(AbilitySet.InputTag);
-
-        InASCToGive->GiveAbility(AbilitySpec);
+        if (AbilitySet.IsValid())
+        {
+            GrantAbility(*InASCToGive, AbilitySet.AbilityToGrant, ApplyLevel, AbilitySet.InputTag);
+        }
     }
 }

@@ -13,7 +13,9 @@
 #include "Net/UnrealNetwork.h"
 
 // Sets default values
-AEscapeBaseCharacter::AEscapeBaseCharacter() :
+AEscapeBaseCharacter::AEscapeBaseCharacter(const FObjectInitializer& ObjectInitializer) :
+	Super(ObjectInitializer.SetDefaultSubobjectClass<UEscapeAbilitySystemComponent>(TEXT("EscapeAbilitySystemComponent")),
+		TEXT("EscapeAbilitySystemComponent")),
 	AimOffsetYaw(0.f),
 	AimOffsetPitch(0.f)
 {
@@ -22,9 +24,7 @@ AEscapeBaseCharacter::AEscapeBaseCharacter() :
 	PrimaryActorTick.bStartWithTickEnabled = false;
 
 	GetMesh()->bReceivesDecals = false;
-	bReplicates = true;
-
-	EscapeAbilitySystemComponent = CreateDefaultSubobject<UEscapeAbilitySystemComponent>(TEXT("EscapeAbilitySystemComponent"));
+	EscapeAbilitySystemComponent = CastChecked<UEscapeAbilitySystemComponent>(GetFoundationAbilitySystem());
 	EscapeAttributeSet = CreateDefaultSubobject<UEscapeAttributeSet>(TEXT("EscapeAttributeSet"));
 	MotionWarpingComponent = CreateDefaultSubobject<UMotionWarpingComponent>(TEXT("MotionWarpingComponent"));
 }
@@ -60,13 +60,7 @@ void AEscapeBaseCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
 void AEscapeBaseCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
-
-	if (EscapeAbilitySystemComponent)
-	{
-		EscapeAbilitySystemComponent->InitAbilityActorInfo(this, this);
-
-		ensureMsgf(!CharacterStartUpData.IsNull(), TEXT("Missing CharacterStartUpData to %s"),*GetName());
-	}
+	ensureMsgf(!CharacterStartUpData.IsNull() || StartupAbilitySet, TEXT("Missing startup data for %s"), *GetName());
 }
 
 void AEscapeBaseCharacter::OnRep_AimOffsetYaw()

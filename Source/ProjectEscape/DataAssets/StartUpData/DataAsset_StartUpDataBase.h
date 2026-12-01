@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Engine/DataAsset.h"
+#include "FoundationAbilitySet.h"
 #include "DataAsset_StartUpDataBase.generated.h"
 
 class UEscapeGameplayAbility;
@@ -13,15 +13,14 @@ class UGameplayEffect;
  * 
  */
 UCLASS()
-class PROJECTESCAPE_API UDataAsset_StartUpDataBase : public UDataAsset
+class PROJECTESCAPE_API UDataAsset_StartUpDataBase : public UFoundationAbilitySet
 {
 	GENERATED_BODY()
 
-public:
-
-	virtual void GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel = 1);
-
 protected:
+
+	virtual void GrantTo(UAbilitySystemComponent& AbilitySystem, int32 Level) const override;
+	virtual void GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel) const;
 
 	UPROPERTY(EditDefaultsOnly, Category = "StartUpData")
 	TArray<TSubclassOf<UEscapeGameplayAbility>> ActivateOnGivenAbilities;
@@ -32,5 +31,6 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "StartUpData")
 	TArray<TSubclassOf<UGameplayEffect>> StartUpGameplayEffects;
 
-	void GrantAbilities( const TArray<TSubclassOf<UEscapeGameplayAbility>>& InAbilitiesToGive, UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel = 1);
+	static void GrantAbilities(const TArray<TSubclassOf<UEscapeGameplayAbility>>& Abilities,
+		UEscapeAbilitySystemComponent& AbilitySystem, int32 Level);
 };

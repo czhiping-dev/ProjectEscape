@@ -27,7 +27,8 @@
 //Debug helper
 #include "EscapeDebugHelper.h"
 
-AEscapeSurvivorCharacter::AEscapeSurvivorCharacter():
+AEscapeSurvivorCharacter::AEscapeSurvivorCharacter(const FObjectInitializer& ObjectInitializer):
+	Super(ObjectInitializer),
 	bCanFireWeapon(true),
 	RespawnLocation(FVector(0.f, 0.f, 0.f))
 {
@@ -101,10 +102,7 @@ void AEscapeSurvivorCharacter::PossessedBy(AController* NewController)
 
 	if (!CharacterStartUpData.IsNull())
 	{
-		if (UDataAsset_StartUpDataBase* LoadedData = CharacterStartUpData.LoadSynchronous())
-		{
-			LoadedData->GiveToAbilitySystemComponent(EscapeAbilitySystemComponent);
-		}
+		GrantStartupAbilitySet(CharacterStartUpData.LoadSynchronous());
 	}
 }
 

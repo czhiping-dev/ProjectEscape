@@ -8,6 +8,11 @@
 #include "EscapeGameplayTags.h"
 
 
+bool UEscapeSurvivorGameplayAbility::ShouldCancelOnInputRelease() const
+{
+	return bShouldCancelOnRelease || Super::ShouldCancelOnInputRelease();
+}
+
 AEscapeSurvivorCharacter* UEscapeSurvivorGameplayAbility::GetSurvivorCharacterFromActorInfo()
 {
 	if (!CachedEscapeSurvivorCharacter.IsValid())

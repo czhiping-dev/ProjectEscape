@@ -17,7 +17,7 @@ class PROJECTESCAPE_API UDataAsset_EnemyStartUpData : public UDataAsset_StartUpD
 	
 public:
 
-	virtual void GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel = 1) override;
+	virtual void GiveToAbilitySystemComponent(UEscapeAbilitySystemComponent* InASCToGive, int32 ApplyLevel) const override;
 
 private:
 

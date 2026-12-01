@@ -9,7 +9,8 @@ public class ProjectEscape : ModuleRules
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
         PublicDependencyModuleNames.AddRange(new string[] {
-            "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "GameplayTags", "GameplayTasks", "AnimGraphRuntime", "MotionWarping" });
+            "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "GameplayAbilities", "GameplayTags",
+            "GameplayTasks", "GameplayFoundation", "AnimGraphRuntime", "MotionWarping" });
 
         PrivateDependencyModuleNames.AddRange(new string[] { });
 

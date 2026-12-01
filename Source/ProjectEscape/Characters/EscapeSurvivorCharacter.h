@@ -28,7 +28,7 @@ class PROJECTESCAPE_API AEscapeSurvivorCharacter : public AEscapeBaseCharacter
 	
 public:
 
-	AEscapeSurvivorCharacter();
+	explicit AEscapeSurvivorCharacter(const FObjectInitializer& ObjectInitializer);
 
 	virtual void Tick(float DeltaTime) override;
 
